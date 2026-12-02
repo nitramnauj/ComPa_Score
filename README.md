@@ -1,6 +1,6 @@
 Evaluation of computational models using structural transitions on conformational spaces with the ComPa Score metric.
 
-# Evaluation of Structural Transitions vs. Conformational Assemblies
+# ComPa score: A residue packing quality metric derived from angular proximity in protein fold space
 
 Repository of scripts to analyze and compare the conformational generation capacity in the Residue Cluster Classes Space against experimental structures obtained by Nuclear Magnetic Resonance (NMR).
 
