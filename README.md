@@ -2,7 +2,7 @@
 
 Evaluation of computational models using structural transitions on conformational spaces with the ComPa Score metric.
 
-An interactive structural bioinformatics pipeline to evaluate internal residue packing accuracy in protein structures using 26-dimensional ordered Residue Cluster Classes (cRCCs) and the Comparative Packing (ComPa) Center Score.
+An interactive structural bioinformatics pipeline to evaluate internal residue packing accuracy in protein structures using 26-dimensional ordered Residue Cluster Classes (cRCCs) and the Comparative Packing (ComPa) Score.
 ---
 Overview
 Evaluating the structural fidelity of predicted or remodeled protein conformations often relies on metrics biased toward sequence/structure motif frequencies. This repository implements an alignment-free geometric framework based on maximal cliques of contacting residues (cRCCs):
@@ -12,8 +12,8 @@ cRCC Representation ($\mathbb{R}^{26}$): Quantifies local three-dimensional pack
 Angular Proximity ($\theta < 5^\circ$): Identifies structurally proximate reference domains in fold space using the geodesic angle between cRCC vectors:
 $$\theta(\mathbf{u}, \mathbf{v}) = \arccos\left( \frac{\mathbf{u} \cdot \mathbf{v}}{|\mathbf{u}|_2 , |\mathbf{v}|_2} \right)$$
 
-ComPa Center Score ($[0, 1000]$): Evaluates how accurately a target domain's packing profile falls within reference conformational envelopes $[\mathbf{r}^{\min}, \mathbf{r}^{\max}]$ learned from Dirichlet structural transitions, rewarding proximity to the ensemble centroid $\mu_i$:
-$$\text{ComPa}{\text{center}}(\mathbf{x}) = \frac{1000}{26} \sum{i=1}^{26} \frac{1}{1 + z_i^2}, \qquad z_i = \frac{|x_i - \mu_i|}{\max\left(\frac{r_i^{\max} - r_i^{\min}}{2}, 1\right)}$$
+ComPa Score ($[0, 1000]$): Evaluates how accurately a target domain's packing profile falls within reference conformational envelopes $[\mathbf{r}^{\min}, \mathbf{r}^{\max}]$ learned from structural transitions, rewarding proximity to the ensemble centroid $\mu_i$:
+$$\text{ComPa}(\mathbf{x}) = \frac{1000}{26} \sum{i=1}^{26} \frac{1}{1 + z_i^2}, \qquad z_i = \frac{|x_i - \mu_i|}{\max\left(\frac{r_i^{\max} - r_i^{\min}}{2}, 1\right)}$$
 
 Residue-Level Diagnostics: Decomposes packing penalties across individual cRCC dimensions and maps them back onto the protein sequence to pinpoint local structural discrepancies.
 
@@ -63,13 +63,13 @@ results = run_evaluation(
     plot="diagnostic_Q03759.png"
 )
 
-print("Best ComPa Center Score:", results["best"]["compa_center"])
+print("Best ComPa Score:", results["best"]["compa_center"])
 ```
 ---
 Outputs
 Console Diagnostic Report:
 * Geodesic angle $\theta$ between target and source domains (with automatic warnings if $\theta > 5^\circ$).
-* Summary table of Coverage, out-of-bounds Distance, and ComPa Center Score across transitions.
+* Summary table of Coverage, out-of-bounds Distance, and ComPa Score across transitions.
 * Ranked breakdown of penalizing cRCC dimensions ($z$-scores, point losses, and participating residues).
 * Top 15 residues with the highest multiplicity-weighted packing penalties.
 * Diagnostic Figure (`.png`):
@@ -78,7 +78,7 @@ Console Diagnostic Report:
 * Optional CSV Exports: Summary metrics (`--out`) and per-residue penalty scores (`--out-residues`).
 ---
 Citation
-If you use this code or the ComPa Center Score in your research, please cite:
+If you use this code or the ComPa Score in your research, please cite:
 ```bibtex
 @article{Author2026_ComPa,
   title   = {ComPa score: A residue packing quality metric derived from angular proximity in protein fold space},
