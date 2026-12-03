@@ -5,9 +5,13 @@ Evaluation of computational models using structural transitions on conformationa
 An interactive structural bioinformatics pipeline to evaluate internal residue packing accuracy in protein structures using 26-dimensional ordered Residue Cluster Classes (cRCCs) and the Comparative Packing (ComPa) Score.
 ---
 Overview
-Evaluating the structural fidelity of predicted or remodeled protein conformations often relies on metrics biased toward sequence/structure motif frequencies. This repository implements an alignment-free geometric framework based on maximal cliques of contacting residues (cRCCs):
+Evaluating the structural fidelity of predicted or remodeled protein conformations often relies on metrics biased toward sequence/structure motif frequencies. This repository implements an alignment-free geometric framework based on a collection of Residue Cluster Classes (cRCC), or maximal cliques of contacting residues:
 
 cRCC Representation ($\mathbb{R}^{26}$): Quantifies local three-dimensional packing environments across 26 topological clique configurations (sizes 3 to 6).
+
+Target Structure: Is the predicted or remodeled protein conformation which the user wants to evaluate.
+
+Reference Structure: If user inputs a reference structure (*source*), the algorithm evaluates how the target structure, but if the user does not indicate any reference structure, the algorithm search through all protein CATH domains in Saccharomyces cerevisiae.
 
 Angular Proximity ($\theta < 5^\circ$): Identifies structurally proximate reference domains in fold space using the geodesic angle between cRCC vectors:
 $$\theta(\mathbf{u}, \mathbf{v}) = \arccos\left( \frac{\mathbf{u} \cdot \mathbf{v}}{|\mathbf{u}|_2 , |\mathbf{v}|_2} \right)$$
