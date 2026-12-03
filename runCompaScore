@@ -1,0 +1,15 @@
+from evaluate_source_target import interactive_evaluation
+
+resultados = interactive_evaluation()
+
+
+
+
+from evaluate_source_target import run_evaluation
+
+resultados = run_evaluation(
+    pdb="Q03759.pdb",
+    chain="A",
+    boundaries="1-110",
+    source="1ac8A02"  # o None para selección automática por menor ángulo
+)
