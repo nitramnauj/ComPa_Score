@@ -1,6 +1,7 @@
 Evaluation of computational models using structural transitions on conformational spaces with the ComPa Score metric.
 
-# ComPa Center Score: Alignment-Free Protein Packing Evaluation
+
+# ComPa score: A residue packing quality metric derived from angular proximity in protein fold space
 
 An interactive structural bioinformatics pipeline to evaluate internal residue packing accuracy in protein structures using 26-dimensional ordered Residue Cluster Classes (cRCCs) and the Comparative Packing (ComPa) Center Score.
 ---
@@ -20,16 +21,16 @@ Repository Structure
 ├── twoRCC_v2.py                           # 26D cRCC vector and maximal clique extractor
 ├── d7NoLat_yeast.rcc                      # Reference database of cRCC vectors for proteins in S. Cerevisiae
 └── SynthClusters/                         # Precomputed Dirichlet transition cluster ranges (synthcluster_*.csv)
-
+(Core dependencies: `numpy`, `matplotlib`, `scipy` as required by `twoRCC_v2.py`)
 ```
 ---
 Quick Start in Google Colab
-Click the Open In Colab badge at the top of this README (or upload `ComPa_Evaluation.ipynb` to Google Colab).
-Ensure the repository files (`evaluar_source_target.py`, `twoRCC_v2.py`, `d7NoLat_yeast.rcc`, and `SynthClusters/`) are present in your Colab session or Google Drive.
+Click the Open In Colab badge at the top of this README (or upload `ComPa_Score.ipynb` to Google Colab).
+Ensure the repository files (`evaluate.py`, `twoRCC_v2.py`, `d7NoLat_yeast.rcc`, and `SynthClusters/`) are present in your Colab session or Google Drive.
 Upload your target `.pdb` (or `.pdb.gz`) structure file.
 Run the interactive evaluation cell:
 ```python
-from evaluar_source_target import interactive_evaluation
+from evaluate import interactive_evaluation
 
 results = interactive_evaluation()
 ```
@@ -41,15 +42,7 @@ Source CATH domain code (7-character code, e.g., `1ac8A02`, or press `Enter` to 
 Target CATH class filter (`A`, `B`, `Ab`, `P`, or `Enter` for all available transitions).
 Cluster directory (press `Enter` to use the default `SynthClusters/` path).
 ---
-Local Installation & Programmatic Usage
-1. Clone and Install Dependencies
-```bash
-git clone https://github.com/YOUR_USERNAME/YOUR_REPO.git
-cd YOUR_REPO
-pip install -r requirements.txt
-```
-(Core dependencies: `numpy`, `matplotlib`, `scipy` / `biopython` as required by `twoRCC_v2.py`).
-2. Run Programmatically in Python / Jupyter
+1. Run Programmatically in Python / Jupyter
 You can bypass interactive prompts and call `run_evaluation()` directly in scripts or notebooks:
 ```python
 from evaluar_source_target import run_evaluation
@@ -68,13 +61,6 @@ results = run_evaluation(
 
 print("Best ComPa Center Score:", results["best"]["compa_center"])
 ```
-3. Preprocessing New Dirichlet Ensembles (Optional)
-If you generate new synthetic transition ensembles (`bigSample_transformados_{X}{Y}_dirichlet.csv`), compress them into compact $[\min, \max]$ range files before running evaluations:
-```bash
-python extraer_rangos_clusters_dirichlet.py \
-    --in-dir /path/to/bigSamples \
-    --out-dir SynthClusters
-```
 ---
 Outputs
 Console Diagnostic Report:
@@ -91,7 +77,7 @@ Citation
 If you use this code or the ComPa Center Score in your research, please cite:
 ```bibtex
 @article{Author2026_ComPa,
-  title   = {Comparative Packing (ComPa) Score: An Alignment-Free Geometric Metric for Protein Fold Space and Packing Accuracy},
+  title   = {ComPa score: A residue packing quality metric derived from angular proximity in protein fold space},
   author  = {Author, A. and Coauthor, B.},
   journal = {Journal Name},
   year    = {2026}
