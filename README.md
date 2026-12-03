@@ -14,7 +14,7 @@ Target Structure: Is the predicted or remodeled protein conformation which the u
 Reference Structure: If user inputs a reference structure (*source*), the algorithm evaluates how the target structure, but if the user does not indicate any reference structure, the algorithm search through all protein CATH domains in Saccharomyces cerevisiae.
 
 Angular Proximity ($\theta < 5^\circ$): Identifies structurally proximate reference domains in fold space using the geodesic angle between cRCC vectors:
-$$\theta(\mathbf{u}, \mathbf{v}) = \arccos\left( \frac{\mathbf{u} \cdot \mathbf{v}}{|\mathbf{u}|_2 , |\mathbf{v}|_2} \right)$$
+$$\theta(\mathbf{u}, \mathbf{v}) = \arccos\left( \frac{\mathbf{u} \cdot \mathbf{v}}{|\mathbf{u}|^2 |\mathbf{v}|^2} \right)$$
 
 ComPa Score ($[0, 1000]$): Evaluates how accurately a target domain's packing profile falls within reference conformational envelopes $[\mathbf{r}^{\min}, \mathbf{r}^{\max}]$ learned from structural transitions, rewarding proximity to the ensemble centroid $\mu_i$:
 $$\text{ComPa}(\mathbf{x}) = \frac{1000}{26} \sum{i=1}^{26} \frac{1}{1 + z_i^2}, \qquad z_i = \frac{|x_i - \mu_i|}{\max\left(\frac{r_i^{\max} - r_i^{\min}}{2}, 1\right)}$$
