@@ -80,10 +80,10 @@ Console Diagnostic Report:
 Citation
 If you use this code or the ComPa Score in your research, please cite:
 ```bibtex
-@article{Author2026_ComPa,
+@article{Hernandez_ComPa,
   title   = {ComPa score: A residue packing quality metric derived from angular proximity in protein fold space},
-  author  = {Author, A. and Coauthor, B.},
-  journal = {Journal Name},
-  year    = {2026}
+  author  = {Hernández-Castillo J.M., Del Río G.},
+  journal = {Scientific Reports},
+  year    = {}
 }
 ```
