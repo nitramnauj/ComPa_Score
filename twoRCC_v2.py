@@ -28,7 +28,7 @@ CHAIN_ID_2 = "A"
 ATOM_SELECTION = "backbone"
 INCLUDE_HYDROGENS = False
 
-DISTANCE_METRIC = "min"
+DISTANCE_METRIC = "avg"
 CUTOFF = 7.0
 
 ANGLE_THRESHOLD = 90.0
@@ -71,7 +71,7 @@ VECTOR_CLASS_ORDER = [
     # Tamaño 3
     "3_ninguno_contiguo", "2_contiguos_1_suelto", "3_contiguos",
     # Tamaño 4
-    "4_ninguno_contiguo", "2_contiguos_2_sueltos", "2_contiguos_y_2_contiguos",
+    "4_ninguno_contiguo", "2_contiguos_2_sueltos", "2_contiguos_2_contiguos",
     "3_contiguos_1_suelto", "4_contiguos",
     # Tamaño 5
     "5_ninguno_contiguo", "2_contiguos_3_sueltos", "3_contiguos_2_sueltos",
@@ -172,6 +172,69 @@ def parse_boundaries(boundaries_str):
         start_str, end_str = part.rsplit('-', 1)
         segments.append((int(start_str), int(end_str)))
     return segments
+
+def parse_seqres(filename, chain=None, pdb_dir='../../../RCC_2026/PDBs/'):
+    """Extrae la secuencia completa SEQRES (3 letras) de la cadena desde el encabezado del PDB."""
+    seq = []
+    with open(pdb_dir + filename, 'r') as f:
+        for line in f:
+            if line.startswith('SEQRES'):
+                chain_id = line[11]
+                if chain is not None and chain_id != chain:
+                    continue
+                seq.extend(line[19:70].split())
+            elif line.startswith('ATOM'):
+                break
+    return seq
+
+
+def assign_seqres_indices(residues, seqres_list):
+    """Asigna a cada residuo ATOM su índice 1-based correspondiente en SEQRES."""
+    m, n = len(seqres_list), len(residues)
+    if m == 0 or n == 0:
+        return
+
+    # Caso rápido: misma longitud y coincidencia directa 1 a 1
+    if m == n and all(
+        seqres_list[i] == residues[i]['resname'] or {seqres_list[i], residues[i]['resname']} == {'MET', 'MSE'}
+        for i in range(n)
+    ):
+        for i, res in enumerate(residues):
+            res['seqres_id'] = i + 1
+        return
+
+    # Alineamiento global (Needleman-Wunsch) para mapear huecos N/C-terminales o internos
+    dp = [[0] * (n + 1) for _ in range(m + 1)]
+    for i in range(1, m + 1):
+        dp[i][0] = -i
+    for j in range(1, n + 1):
+        dp[0][j] = -j
+
+    for i in range(1, m + 1):
+        s_res = seqres_list[i - 1]
+        row_prev = dp[i - 1]
+        row_curr = dp[i]
+        for j in range(1, n + 1):
+            a_res = residues[j - 1]['resname']
+            match_score = 2 if (s_res == a_res or {s_res, a_res} == {'MET', 'MSE'}) else -1
+            diag = row_prev[j - 1] + match_score
+            up = row_prev[j] - 1
+            left = row_curr[j - 1] - 1
+            row_curr[j] = diag if (diag >= up and diag >= left) else (up if up >= left else left)
+
+    i, j = m, n
+    while i > 0 and j > 0:
+        s_res = seqres_list[i - 1]
+        a_res = residues[j - 1]['resname']
+        match_score = 2 if (s_res == a_res or {s_res, a_res} == {'MET', 'MSE'}) else -1
+        if dp[i][j] == dp[i - 1][j - 1] + match_score:
+            residues[j - 1]['seqres_id'] = i
+            i -= 1
+            j -= 1
+        elif dp[i][j] == dp[i - 1][j] - 1:
+            i -= 1
+        else:
+            j -= 1
 
 
 # ----------------------------------------------------------------------
@@ -337,7 +400,7 @@ def classify_clique_by_continuity(clique_indices, residues):
         patterns = {
             (4,): "4_contiguos",
             (3,1): "3_contiguos_1_suelto",
-            (2,2): "2_contiguos_y_2_contiguos",
+            (2,2): "2_contiguos_2_contiguos",
             (2,1,1): "2_contiguos_2_sueltos",
             (1,1,1,1): "4_ninguno_contiguo"
         }
@@ -510,10 +573,19 @@ def process_protein(pdb_file, chain, atom_selection, include_h, cutoff, metric, 
     residues = parse_pdb(pdb_file, chain=chain, atom_selection=atom_selection, include_h=include_h, pdb_dir=pdb_dir)
     segments = parse_boundaries(boundaries)
     if segments is not None:
-        residues = [
-            res for res in residues
-            if any(seg_start <= res['resid'] <= seg_end for seg_start, seg_end in segments)
-        ]
+        seqres_list = parse_seqres(pdb_file, chain=chain, pdb_dir=pdb_dir)
+        if seqres_list:
+            assign_seqres_indices(residues, seqres_list)
+            residues = [
+                res for res in residues
+                if res.get('seqres_id') is not None
+                and any(seg_start <= res['seqres_id'] <= seg_end for seg_start, seg_end in segments)
+            ]
+        else:
+            residues = [
+                res for res in residues
+                if any(seg_start <= res['resid'] <= seg_end for seg_start, seg_end in segments)
+            ]
 
     #print(f"Proteína {pdb_file} cadena {chain}: {len(residues)} residuos encontrados.")
     if not residues:
