@@ -1,7 +1,6 @@
-Evaluation of computational models using structural transitions on conformational spaces with the ComPa Score metric.
-
-
 # ComPa score: A residue packing quality metric derived from angular proximity in protein fold space
+
+Evaluation of computational models using structural transitions on conformational spaces with the ComPa Score metric.
 
 An interactive structural bioinformatics pipeline to evaluate internal residue packing accuracy in protein structures using 26-dimensional ordered Residue Cluster Classes (cRCCs) and the Comparative Packing (ComPa) Center Score.
 ---
