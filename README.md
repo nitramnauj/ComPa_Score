@@ -13,7 +13,7 @@ Angular Proximity ($\theta < 5^\circ$): Identifies structurally proximate refere
 $$\theta(\mathbf{u}, \mathbf{v}) = \arccos\left( \frac{\mathbf{u} \cdot \mathbf{v}}{|\mathbf{u}|_2 , |\mathbf{v}|_2} \right)$$
 
 ComPa Center Score ($[0, 1000]$): Evaluates how accurately a target domain's packing profile falls within reference conformational envelopes $[\mathbf{r}^{\min}, \mathbf{r}^{\max}]$ learned from Dirichlet structural transitions, rewarding proximity to the ensemble centroid $\mu_i$:
-$$\text{ComPa}{\text{center}}(\mathbf{x}) = \frac{1000}{26} \sum{i=1}^{26} \frac{1}{1 + z_i^2}, \qquad z_i = \frac{|x_i - \mu_i|}{\max\left(\frac{r_i^{\max} - r_i^{\min}}{2},, 1\right)}$$
+$$\text{ComPa}{\text{center}}(\mathbf{x}) = \frac{1000}{26} \sum{i=1}^{26} \frac{1}{1 + z_i^2}, \qquad z_i = \frac{|x_i - \mu_i|}{\max\left(\frac{r_i^{\max} - r_i^{\min}}{2}, 1\right)}$$
 
 Residue-Level Diagnostics: Decomposes packing penalties across individual cRCC dimensions and maps them back onto the protein sequence to pinpoint local structural discrepancies.
 
