@@ -50,7 +50,12 @@ Follow the interactive prompts to specify:
 * Target CATH class filter (`A`, `B`, `Ab`, `P`, or `Enter` for all available transitions).
 * Cluster directory (press `Enter` to use the default `SynthClusters/` path).
 ---
-2. Run Programmatically in Python
+2. Clone Git
+```bash
+git clone https://github.com/nitramnauj/ComPa_Score.git
+cd YOUR_LOCAL_REPO
+```
+3. Run Programmatically in Python
 You can bypass interactive prompts and call `run_evaluation()` directly in scripts:
 ```python
 from evaluar_source_target import run_evaluation
