@@ -29,7 +29,7 @@ Repository Structure
 (Core dependencies: `numpy`, `matplotlib`, `scipy` as required by `twoRCC_v2.py`)
 ```
 ---
-Quick Start in Google Colab
+1. Quick Start in Google Colab
 Click the Open In Colab badge at the top of this README (or upload `ComPa_Score.ipynb` to Google Colab).
 Ensure the repository files (`evaluate.py`, `twoRCC_v2.py`, `d7NoLat_yeast.rcc`, and `SynthClusters/`) are present in your Colab session or Google Drive.
 Upload your target `.pdb` (or `.pdb.gz`) structure file.
@@ -40,14 +40,14 @@ from evaluate import interactive_evaluation
 results = interactive_evaluation()
 ```
 Follow the interactive prompts to specify:
-Target PDB file (with or without `.pdb` extension, e.g., `Q03759` or `Q03759.pdb`).
-Chain ID (press `Enter` to auto-detect the first chain).
-Residue interval (e.g., `15-162`, or press `Enter` for the full chain).
-Source CATH domain code (7-character code, e.g., `1ac8A02`, or press `Enter` to automatically select the closest domain by geodesic angle).
-Target CATH class filter (`A`, `B`, `Ab`, `P`, or `Enter` for all available transitions).
-Cluster directory (press `Enter` to use the default `SynthClusters/` path).
+* Target PDB file (with or without `.pdb` extension, e.g., `Q03759` or `Q03759.pdb`).
+* Chain ID (press `Enter` to auto-detect the first chain).
+* Residue interval (e.g., `15-162`, or press `Enter` for the full chain).
+* Source CATH domain code (7-character code, e.g., `1ac8A02`, or press `Enter` to automatically select the closest domain by geodesic angle).
+* Target CATH class filter (`A`, `B`, `Ab`, `P`, or `Enter` for all available transitions).
+* Cluster directory (press `Enter` to use the default `SynthClusters/` path).
 ---
-1. Run Programmatically in Python / Jupyter
+2. Run Programmatically in Python / Jupyter
 You can bypass interactive prompts and call `run_evaluation()` directly in scripts or notebooks:
 ```python
 from evaluar_source_target import run_evaluation
@@ -69,14 +69,14 @@ print("Best ComPa Center Score:", results["best"]["compa_center"])
 ---
 Outputs
 Console Diagnostic Report:
-Geodesic angle $\theta$ between target and source domains (with automatic warnings if $\theta > 5^\circ$).
-Summary table of Coverage, out-of-bounds Distance, and ComPa Center Score across transitions.
-Ranked breakdown of penalizing cRCC dimensions ($z$-scores, point losses, and participating residues).
-Top 15 residues with the highest multiplicity-weighted packing penalties.
-Diagnostic Figure (`.png`):
-Top Panel: Visual graph of all 26 cRCC clique topologies colored from green (centroid match) to red (high packing penalty), annotated with clique counts.
-Bottom Panel: Sequence-level packing penalty profile highlighting critical structural regions.
-Optional CSV Exports: Summary metrics (`--out`) and per-residue penalty scores (`--out-residues`).
+* Geodesic angle $\theta$ between target and source domains (with automatic warnings if $\theta > 5^\circ$).
+* Summary table of Coverage, out-of-bounds Distance, and ComPa Center Score across transitions.
+* Ranked breakdown of penalizing cRCC dimensions ($z$-scores, point losses, and participating residues).
+* Top 15 residues with the highest multiplicity-weighted packing penalties.
+* Diagnostic Figure (`.png`):
+* Top Panel: Visual graph of all 26 cRCC clique topologies colored from green (centroid match) to red (high packing penalty), annotated with clique counts.
+* Bottom Panel: Sequence-level packing penalty profile highlighting critical structural regions.
+* Optional CSV Exports: Summary metrics (`--out`) and per-residue penalty scores (`--out-residues`).
 ---
 Citation
 If you use this code or the ComPa Center Score in your research, please cite:
